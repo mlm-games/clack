@@ -37,7 +37,9 @@ all-extensions = [
     "tail",
     "thread-check",
     "thread-pool",
-    "timer"
+    "timer",
+    "preset-load",
+    "preset-discovery",
 ]
 audio-ports = []
 audio-ports-config = []
@@ -56,6 +58,11 @@ thread-check = []
 thread-pool = []
 timer = []
 voice-info = []
+preset-load = ["clack-host", "clack-plugin"]
+preset-discovery = ["clack-host"]
 
 [lints]
 workspace = true
+
+[patch.crates-io]
+clap-sys = { path = "../clap-sys" }

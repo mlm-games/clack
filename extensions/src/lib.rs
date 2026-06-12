@@ -20,6 +20,8 @@ pub mod note_ports;
 pub mod params;
 #[cfg(all(unix, feature = "posix-fd"))]
 pub mod posix_fd;
+// #[cfg(feature = "preset-load")]
+pub mod preset_load;
 #[cfg(feature = "render")]
 pub mod render;
 #[cfg(feature = "state")]
@@ -34,6 +36,12 @@ pub mod thread_pool;
 pub mod timer;
 #[cfg(feature = "voice-info")]
 pub mod voice_info;
+// #[cfg(feature = "preset-load")]
+pub use preset_load::{HostPresetLoad, PluginPresetLoad};
+// #[cfg(feature = "preset-discovery")]
+pub mod preset_discovery;
+// #[cfg(feature = "preset-discovery")]
+pub use preset_discovery::PresetDiscoveryFactory;
 
 pub(crate) mod utils;
 
